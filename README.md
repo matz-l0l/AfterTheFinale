@@ -1,34 +1,81 @@
-# After the Finale
+<div align="center">
 
-A small native Windows x64 ASI plugin for ViceHook that lets you continue free roaming without accidentally starting the final story mission.
+  <img src="banner.png" alt="After the Finale — The story ends. The world doesn't." width="100%" />
 
-**Version:** 0.3.0-alpha  
-**Tested target:** ViceHook 0.29.2 and Xbox Series build 1.0.2.1 (VODKA). Other versions are not supported.
+  <br />
 
-## Download and installation
+  **Stay in free roam. Make the ending yours.**
 
-Download `AfterTheFinale.asi` from the [release page](https://github.com/matz-l0l/AfterTheFinale/releases). Close the game, back up your save, remove any previous versions of this plugin, and place the ASI in your ViceHook mods directory. Do not install multiple copies.
+  <a href="https://github.com/matz-l0l/AfterTheFinale/releases/download/v0.3.0-alpha/AfterTheFinale.asi"><img src="https://img.shields.io/badge/DOWNLOAD-ASI-EC407A?style=for-the-badge&logo=github&logoColor=white" alt="Download ASI" /></a>
+  <a href="https://github.com/matz-l0l/AfterTheFinale/releases/tag/v0.3.0-alpha"><img src="https://img.shields.io/badge/RELEASE-v0.3.0--alpha-15A6C8?style=for-the-badge" alt="Version 0.3.0-alpha" /></a>
+  <a href="https://github.com/matz-l0l/AfterTheFinale/issues"><img src="https://img.shields.io/badge/REPORT-AN_ISSUE-38465A?style=for-the-badge&logo=github&logoColor=white" alt="Report an issue" /></a>
 
-Load your save and enter free roam. Press **Page Down** once to enable the automatic block. It is off by default.
+  [Installation](#installation) · [Controls](#controls) · [Compatibility](#compatibility) · [Source & testing](#source--testing)
+
+</div>
+
+---
+
+## Keep the world open
+
+**After the Finale** is a lightweight native Windows x64 ASI plugin for ViceHook. It hides the final mission marker and blocks its trigger when you opt in, letting you continue free roaming at your own pace.
+
+| Feature | What it does |
+| :--- | :--- |
+| **Free roam** | Hides the final story mission marker and disables its trigger. |
+| **Persistent preference** | Remembers the setting after restarting the game. |
+| **Automatic reapplication** | Checks every five seconds when enabled and reapplies the block after save reactivation. |
+| **Guarded writes** | Validates the exact active story node and avoids changes during active missions or autosaves. |
+| **Native & lightweight** | About 16 KB; no Lua dependency or direct save-file edits. |
+
+## Installation
+
+1. Close the game and back up your save.
+2. [Download AfterTheFinale.asi](https://github.com/matz-l0l/AfterTheFinale/releases/download/v0.3.0-alpha/AfterTheFinale.asi).
+3. Remove any older copies of the plugin. Place the ASI in your ViceHook mods directory.
+4. Load your save, enter free roam and press <kbd>Page Down</kbd> once to enable the block.
+
+> [!IMPORTANT]
+> The block is **off by default**. Disable it before replaying the story. This is an alpha release, so keep save backups and use only a supported build.
+
+## Controls
 
 | Key | Action |
-| --- | --- |
-| Page Down | Toggle final mission block; restore the entry when safe |
-| Page Up | Read-only status check |
+| :---: | :--- |
+| <kbd>Page Down</kbd> | Toggle the automatic block; restore the entry when safe. |
+| <kbd>Page Up</kbd> | Read-only status check. |
 
-The plugin remembers your preference in `AfterTheFinale.ini` next to `ViceHook.log`. It checks for reactivation every five seconds when enabled and only applies a change after validating the exact active story node. It does not directly edit save files or force-complete missions.
+The preference is stored in `AfterTheFinale.ini` next to `ViceHook.log`.
 
-Disable the plugin before replaying the story. This is an alpha release; keep save backups and report issues with your game build, ViceHook version, and relevant log excerpts (remove personal paths first).
+## Compatibility
 
-## What's new in 0.3.0-alpha
+| Component | Supported target |
+| :--- | :--- |
+| Game build | Xbox Series 1.0.2.1 / VODKA |
+| Hook | ViceHook 0.29.2 |
+| Platform | Windows x64 / native ASI |
+| Other builds | Unsupported |
 
-- Persistent opt-in across restarts.
-- Automatic reapplication after reloading a save.
-- Version checks and story-state validation before writes.
-- Eight simulated PE machine-code tests passed; the save-reload fix was also confirmed by a player in game.
+## Source & testing
 
-## Build from source
+The full [release archive](https://github.com/matz-l0l/AfterTheFinale/releases/download/v0.3.0-alpha/After-the-Finale-0.3.0-alpha.zip) includes the tested ASI, source code and offline tests.
 
-On a Linux x86-64 environment with GCC, GNU binutils (including PE support) and Python 3, run `bash build.sh`. The output is `AfterTheFinale.asi`.
+- Eight simulated PE machine-code scenarios passed.
+- The initial tester confirmed that the save-reload fix works in game.
+- Broader compatibility and performance testing is still pending.
 
-Only the original plugin source and compiled plugin are provided; no game files or third-party loaders are included.
+**Build:** on Linux x86-64 with GCC, GNU binutils (PE support) and Python 3, run:
+
+```bash
+bash build.sh
+```
+
+The output is `AfterTheFinale.asi`. Only original plugin source and the compiled plugin are provided; no game files or third-party loaders are included.
+
+---
+
+<div align="center">
+
+  <sub>AFTER THE FINALE &nbsp;·&nbsp; A single-player project by <a href="https://github.com/matz-l0l">matz-l0l</a></sub>
+
+</div>
