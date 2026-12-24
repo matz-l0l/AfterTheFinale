@@ -1,0 +1,9 @@
+PASS actual PE machine code scenario 0
+PASS actual PE machine code scenario 1
+PASS actual PE machine code scenario 2
+PASS actual PE machine code scenario 3
+PASS actual PE machine code scenario 4
+PASS actual PE machine code scenario 5
+PASS actual PE machine code scenario 6
+PASS actual PE machine code scenario 7
+All 8 PE mock scenarios passed; no GTA VI live test.
